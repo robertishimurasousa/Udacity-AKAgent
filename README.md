@@ -11,16 +11,15 @@ This is the **Autonomous Knowledge Agent** project from Udacity's **Advanced Age
 
 ## Local setup
 
-### VS Code Dev Container (Python 3.12)
+### VS Code Dev Container and GitHub Codespaces (Python 3.12)
 
 Start Docker, open the repository root in VS Code with the Dev Containers extension installed, and run **Dev Containers: Reopen in Container**. The [configuration](.devcontainer/devcontainer.json) creates `dev-udacity-akagent` from the [Python Data Science image](https://github.com/robertishimurasousa/dev-environments). Each new container pulls `latest`. Run **Dev Containers: Rebuild Container** to pick up a newer image.
 
-The [setup script](.devcontainer/setup.sh) installs the SQLite CLI and registers two Jupyter kernels. Choose the kernel that matches the notebook.
+GitHub Codespaces uses the same configuration from the selected branch. The [setup script](.devcontainer/setup.sh) installs the SQLite CLI and resolves the project and lesson requirements together in the image's Python environment (`/opt/venv/bin/python`).
 
-| Notebooks | Kernel | Interpreter |
-| --- | --- | --- |
-| UDA-Hub, in the repository root | UDA-Hub (Python 3.12) | `/opt/venv/bin/python` |
-| Course examples and exercises in `lessons/` | AKAgent Lessons (Python 3.12) | `/home/vscode/.venvs/akagent-lessons/bin/python` |
+All notebooks use **UDA-Hub (Python 3.12)**. If VS Code prompts you or remembers an old selection, choose **Select Kernel → Select Another Kernel → Jupyter Kernel → UDA-Hub (Python 3.12)**. The system Python at `/usr/bin/python3` lacks the project dependencies.
+
+When switching from the two-kernel setup, save your work and rebuild the container once to remove the old lesson environment. In Codespaces, use **Codespaces: Rebuild Container** after pulling these changes.
 
 In the container terminal, use `python` wherever the local setup instructions below use `.venv/bin/python`. To validate the project without API keys or changes to your demo databases, run `python -B validate_submission.py` at the repository root. After editing either requirements file, run `bash .devcontainer/setup.sh` again.
 
