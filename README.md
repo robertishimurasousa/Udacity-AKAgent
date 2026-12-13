@@ -11,6 +11,21 @@ This is the **Autonomous Knowledge Agent** project from Udacity's **Advanced Age
 
 ## Local setup
 
+### VS Code Dev Container (Python 3.12)
+
+Start Docker, open the repository root in VS Code with the Dev Containers extension installed, and run **Dev Containers: Reopen in Container**. The [configuration](.devcontainer/devcontainer.json) creates `dev-udacity-akagent` from the [Python Data Science image](https://github.com/robertishimurasousa/dev-environments). Each new container pulls `latest`. Run **Dev Containers: Rebuild Container** to pick up a newer image.
+
+The [setup script](.devcontainer/setup.sh) installs the SQLite CLI and registers two Jupyter kernels. Choose the kernel that matches the notebook.
+
+| Notebooks | Kernel | Interpreter |
+| --- | --- | --- |
+| UDA-Hub, in the repository root | UDA-Hub (Python 3.12) | `/opt/venv/bin/python` |
+| Course examples and exercises in `lessons/` | AKAgent Lessons (Python 3.12) | `/home/vscode/.venvs/akagent-lessons/bin/python` |
+
+In the container terminal, use `python` wherever the local setup instructions below use `.venv/bin/python`. To validate the project without API keys or changes to your demo databases, run `python -B validate_submission.py` at the repository root. After editing either requirements file, run `bash .devcontainer/setup.sh` again.
+
+### Local virtual environment (Python 3.11)
+
 Use Python 3.11. From the repository root, create a virtual environment and install the dependencies.
 
 ```sh
