@@ -13,7 +13,7 @@ This is the **Autonomous Knowledge Agent** project from Udacity's **Advanced Age
 
 ### VS Code Dev Container and GitHub Codespaces (Python 3.12)
 
-Start Docker, open the repository root in VS Code with the Dev Containers extension installed, and run **Dev Containers: Reopen in Container**. The [configuration](.devcontainer/devcontainer.json) creates `dev-udacity-akagent` from the [Python Data Science image](https://github.com/robertishimurasousa/dev-environments). Each new container pulls `latest`. Run **Dev Containers: Rebuild Container** to pick up a newer image.
+Start Docker, open the repository root in VS Code with the Dev Containers extension installed, and run **Dev Containers: Reopen in Container**. The [configuration](.devcontainer/devcontainer.json) creates `dev-udacity-akagent` from the [Python Data Science image](https://github.com/robertishimurasousa/dev-environments). Its [Compose service](.devcontainer/compose.yaml) appears under `udacity` in Docker Desktop. Closing VS Code leaves the container running. To stop only this project, run `docker stop dev-udacity-akagent` on the host. Each new container pulls `latest`. Run **Dev Containers: Rebuild Container** to pick up a newer image.
 
 GitHub Codespaces uses the same configuration from the selected branch. The [setup script](.devcontainer/setup.sh) installs the SQLite CLI and resolves the project and lesson requirements together in the image's Python environment (`/opt/venv/bin/python`).
 
