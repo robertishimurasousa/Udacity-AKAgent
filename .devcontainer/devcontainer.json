@@ -1,7 +1,12 @@
 {
   "name": "Udacity AKAgent • UDA-Hub",
-  "image": "ghcr.io/robertishimurasousa/dev-python-data-science:latest",
-  "runArgs": ["--name", "dev-udacity-akagent", "--pull=always"],
+  "dockerComposeFile": "compose.yaml",
+  "service": "akagent",
+  "runServices": [
+    "akagent"
+  ],
+  "shutdownAction": "none",
+  "workspaceFolder": "/workspaces/udacity-akagent",
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "waitFor": "postCreateCommand"
 }
